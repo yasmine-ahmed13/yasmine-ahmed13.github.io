@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yasmine Ahmed Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* layout: navy hero band with dashboard illustration; section label left, content right */
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14213d;--muted:#526079;--accent:#0b7a75;--soft:#e3f3f1;--line:#dbe3ef;--hero:#10213f;--hero-ink:#fff;--hero-muted:#c3d0e6;--teal:#2ec4b6;--amber:#ffb454;--tile:#1b3158;--display:'Manrope',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1424;--card:#13203a;--ink:#e9effb;--muted:#a7b5ce;--accent:#4fd8ca;--soft:#143c45;--line:#263758;--hero:#111f3b;--tile:#1c335c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1424;--card:#13203a;--ink:#e9effb;--muted:#a7b5ce;--accent:#4fd8ca;--soft:#143c45;--line:#263758;--hero:#111f3b;--tile:#1c335c;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+.band{background:var(--hero);color:var(--hero-ink);border-bottom:4px solid var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--tile)}
+a{color:var(--accent)} a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+nav a{color:var(--hero-muted);text-decoration:none;font-weight:600} nav a:hover{color:var(--teal)}
+header{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:52px 0}
+header>div,section>div{min-width:0}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3.1rem);font-weight:800;line-height:1.12} h2{font-size:1.35rem;font-weight:800} h2::after{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--accent);margin-top:8px} h3{font-size:1.08rem} h4{font-size:.98rem;margin-top:18px;color:var(--accent)}
+.role{color:var(--teal);font:800 1.45rem var(--display);margin:10px 0 14px}
+header p:not(.role){color:var(--hero-muted);max-width:46ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:10px 20px;border:1.5px solid var(--teal);border-radius:6px;text-decoration:none;font-weight:600;color:var(--hero-ink)}
+.btn.main{background:var(--teal);color:#08192f}
+svg{display:block;width:100%;height:auto} .tile{fill:var(--tile)} .dim{fill:var(--hero-muted);opacity:.45} .f1{fill:var(--teal)} .f2{fill:var(--amber)} .b{fill:var(--teal);opacity:.65} .b.hi{fill:var(--amber);opacity:1} .ring{stroke:var(--hero-muted);opacity:.25} .s1{stroke:var(--teal)} .s2{stroke:var(--amber)} .trend{fill:none;stroke:var(--teal);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:44px 0;border-top:1px solid var(--line)}
+section:first-child{border-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.view{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px;font-size:.92rem} .btn.dash{background:var(--accent);border-color:var(--accent);color:var(--card);font-size:1rem} figure{margin:18px 0} img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px} figcaption{color:var(--muted);font-size:.92rem;margin-top:6px} .tools{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px} .tool{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:12px;padding:16px;transition:transform .2s,border-color .2s} .tool:nth-child(even){border-left-color:var(--amber)} .tool:hover{transform:translateY(-3px);border-color:var(--accent)} .tool h3{font-size:1.05rem} .tool p{color:var(--muted);font-size:.92rem;line-height:1.35} .mono{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:10px;font:800 1rem var(--display);color:#08192f} .mono.c1{background:var(--teal)} .mono.c2{background:var(--amber)} .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))} .grid.three h3{font-size:1rem}
+.contact{display:block;background:var(--hero);color:var(--hero-ink);border:0;border-bottom:4px solid var(--teal);border-radius:14px;padding:48px;margin:44px 0} .contact h2{font-size:clamp(1.8rem,4vw,2.5rem)} .contact h2::after{background:var(--teal)} .contact p{color:var(--hero-muted);max-width:52ch;margin-top:14px} .cbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px} .cbtns .btn{overflow-wrap:anywhere} .contact .loc{font-size:.95rem}
+@media (prefers-reduced-motion:reduce){.tool{transition:none} .tool:hover{transform:none}}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:24px} .stack>*{min-width:0;border-top:4px solid var(--accent)}
+.card ul{padding-left:20px;margin:10px 0} li::marker{color:var(--accent)} p+p{margin-top:10px} .muted{color:var(--muted)}
+pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px;margin:6px 0 4px;font:13.5px/1.5 ui-monospace,Consolas,monospace} .q{margin-top:14px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px} .grid>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:12px} .card ul.chips{padding:0} .chips li{background:var(--soft);border-radius:5px;padding:3px 11px;font-weight:600;font-size:.95rem}
+.time{list-style:none} .time li{display:grid;grid-template-columns:100px 1fr;gap:16px;padding-bottom:22px} .when{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums} .time p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:700px){header,section,.grid,.grid.three,.tools{grid-template-columns:minmax(0,1fr)}.contact{padding:28px 20px}header{padding:32px 0}section{gap:18px}.time li{grid-template-columns:1fr;gap:2px}}
+</style></head><body><div class="band"><div class="wrap">
+<nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<header><div><h1>Yasmine Ahmed Mohammed</h1><p class="role">Data Analyst</p>
+<p>I use statistics and data tools to clean, analyze and visualize data and turn it into clear findings.</p>
+<div class="links"><a class="btn main" href="https://www.linkedin.com/in/yasmine-ahmed-27627a364">LinkedIn</a><a class="btn" href="#contact">Contact me</a></div></div><div><svg viewBox="0 0 420 330" role="img" aria-label="Illustration of an analytics dashboard with summary cards, a bar chart, a donut chart and a trend line"><rect class="tile" x="20" y="20" width="112" height="62" rx="8"/><rect class="dim" x="34" y="34" width="50" height="7" rx="3"/><rect class="f1" x="34" y="54" width="76" height="13" rx="4"/><rect class="tile" x="148" y="20" width="112" height="62" rx="8"/><rect class="dim" x="162" y="34" width="50" height="7" rx="3"/><rect class="f2" x="162" y="54" width="76" height="13" rx="4"/><rect class="tile" x="276" y="20" width="112" height="62" rx="8"/><rect class="dim" x="290" y="34" width="50" height="7" rx="3"/><rect class="f1" x="290" y="54" width="76" height="13" rx="4"/><rect class="tile" x="20" y="96" width="208" height="140" rx="8"/><rect class="b" x="36" y="188" width="18" height="34" rx="3"/><rect class="b" x="66" y="170" width="18" height="52" rx="3"/><rect class="b" x="96" y="178" width="18" height="44" rx="3"/><rect class="b" x="126" y="152" width="18" height="70" rx="3"/><rect class="b" x="156" y="162" width="18" height="60" rx="3"/><rect class="b hi" x="186" y="130" width="18" height="92" rx="3"/><rect class="tile" x="244" y="96" width="156" height="140" rx="8"/><g fill="none" stroke-width="18" transform="rotate(-90 322 166)"><circle class="ring" cx="322" cy="166" r="42"/><circle class="s1" cx="322" cy="166" r="42" pathLength="100" stroke-dasharray="58 100"/><circle class="s2" cx="322" cy="166" r="42" pathLength="100" stroke-dasharray="24 100" stroke-dashoffset="-58"/></g><rect class="tile" x="20" y="250" width="380" height="64" rx="8"/><polyline class="trend" points="36,298 78,288 120,293 162,277 204,282 246,270 288,275 330,264 384,267"/></svg></div></header></div></div>
+<div class="wrap">
+<main>
+<section id="about"><h2>About</h2><div><p>I am a data analyst with a B.Sc. in Statistics from Beni Suef University, where I ranked 2nd in my department with a GPA of 3.6/4.0. I applied statistical methods using R in my graduation research.</p><p>I am developing my data analysis skills through specialized training in SQL, Power BI, Python, Excel and R. I care about analytical thinking, problem solving and attention to detail.</p></div></section>
+<section id="skills"><h2>Skills</h2><div><ul class="tools"><li class="tool"><span class="mono c1" aria-hidden="true">Py</span><div><h3>Python</h3><p>Programming</p></div></li><li class="tool"><span class="mono c2" aria-hidden="true">SQL</span><div><h3>SQL</h3><p>Querying and joins</p></div></li><li class="tool"><span class="mono c1" aria-hidden="true">R</span><div><h3>R</h3><p>Statistics and simulation</p></div></li><li class="tool"><span class="mono c2" aria-hidden="true">BI</span><div><h3>Power BI</h3><p>Dashboards and data modeling</p></div></li><li class="tool"><span class="mono c1" aria-hidden="true">Xl</span><div><h3>Excel</h3><p>Data cleaning and data analysis</p></div></li><li class="tool"><span class="mono c2" aria-hidden="true">SP</span><div><h3>SPSS</h3><p>Statistical analysis</p></div></li></ul><div class="grid three"><div><h3>Data analysis</h3><ul class="chips"><li>Data cleaning</li><li>Data visualization</li><li>Data interpretation</li><li>Statistical analysis</li></ul></div><div><h3>Statistical methods</h3><ul class="chips"><li>Hypothesis testing</li><li>Power analysis</li><li>Monte Carlo simulation</li></ul></div><div><h3>Office</h3><ul class="chips"><li>Word</li><li>PowerPoint</li></ul></div></div></div></section>
+<section id="projects"><h2>Projects</h2><div class="stack"><div class="card"><h3>Brazilian E-Commerce Analysis (Olist)</h3><p class="muted">Group project closing the technical track, Digital Egypt Youth (DEY). Data: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist dataset on Kaggle</a>.</p>
+<p style="margin-top:14px"><strong>My role.</strong> I was responsible for the sales, seller and payment analysis, using SQL and Power BI.</p>
+<h4>What I did</h4><ul><li>Wrote SQL queries on total, monthly, yearly and category sales, top sellers and their locations, and payment methods and installments.</li><li>Worked on the Sales, Seller and Payment analysis pages of the Power BI dashboard.</li></ul>
+<h4>Key findings</h4><ul><li>Sales (item price) total 13.59M across about 3K sellers, an average of 4.39K per seller.</li><li>The top 10 sellers bring in about 1.79M, roughly 13% of sales.</li><li>São Paulo (SP) has 1,849 sellers and leads sales by a wide margin, followed by PR (1.26M) and MG (1.01M).</li><li>The store handled 99K orders and 113K products sold, with an average order value of 136.68.</li><li>Health and beauty is the top product category (1.26M), followed by watches and gifts (1.21M) and bed, bath and table (1.04M).</li><li>Credit cards make up 73.9% of 104K payment records and 12.5M of 16.01M in payment value. Boleto is second at 2.9M.</li><li>Single-installment payments are about half of all payment records.</li></ul>
+<h4>Selected SQL queries</h4><p class="q">What are the top 5 product categories by sales?</p><pre><code>SELECT TOP 5
+    a.product_category_name_english AS Category,
+    SUM(b.price) AS Total_Sales
+FROM olist_order_items_dataset b
+JOIN olist_products_dataset c
+    ON b.product_id = c.product_id
+JOIN product_category_name_translation a
+    ON c.product_category_name = a.product_category_name
+GROUP BY
+    a.product_category_name_english
+ORDER BY
+    Total_Sales DESC;</code></pre><p class="q">Who are the top 10 sellers by revenue, and where are they?</p><pre><code>SELECT TOP 10
+  a.seller_id,
+  a.seller_city,
+  a.seller_state,
+  SUM(b.price) AS Total_Sales
+FROM olist_sellers_dataset a
+JOIN olist_order_items_dataset b 
+ON a.seller_id = b.seller_id
+GROUP BY 
+  a.seller_id,
+  a.seller_city,
+  a.seller_state
+ORDER BY 
+   Total_Sales DESC;</code></pre><p class="q">How are payments spread across installment numbers?</p><pre><code>SELECT
+    payment_installments,
+    COUNT(*) AS Payment_Count,
+    SUM(payment_value) AS Total_Payment_Value
+FROM olist_order_payments_dataset
+GROUP BY payment_installments
+ORDER BY payment_installments;</code></pre>
+<h4>Dashboard pages I built</h4><figure><img src="img/olist-sales.jpg" width="1330" height="748" alt="Power BI sales analysis page with sales trends, top product categories and year and category filters"><figcaption>Sales analysis</figcaption></figure><figure><img src="img/olist-seller.jpg" width="1329" height="749" alt="Power BI seller analysis page with top 10 sellers, sellers by state and sales by seller state"><figcaption>Seller analysis</figcaption></figure><figure><img src="img/olist-payment.jpg" width="1331" height="749" alt="Power BI payment analysis page with payment methods, payment value, installments and monthly payment trend"><figcaption>Payment analysis</figcaption></figure><ul class="chips" style="padding:0"><li>SQL</li><li>Power BI</li><li>Sales analysis</li><li>Seller analysis</li><li>Payment analysis</li></ul></div>
+<div class="card"><h3>Sales Performance Dashboard in Power BI</h3><p class="muted">Training task, Digital Egypt Youth (DEY). Data: Microsoft AdventureWorks sample database.</p>
+<p style="margin-top:14px"><strong>Goal.</strong> Show how orders and sales vary by year, territory and shipping method.</p>
+<h4>What I did</h4><ul><li>Imported sales order, territory and shipping method data, and added a date table.</li><li>Renamed tables and columns, removed unused fields and modeled the data as a star schema.</li><li>Created measures for order count, orders by ship date and due date, subtotal, tax and total due.</li><li>Built a year-by-territory sales matrix, trend and combo charts, and a drill-through page for territory details.</li></ul>
+<h4>Key findings</h4><ul><li>Total due is 123.22M from 31K orders, an average of 3.92K per order.</li><li>The United States (five sales regions) brings in 70.83M, about 57% of the total. Canada follows with 18.40M and Australia with 11.81M.</li><li>Australia has the most orders, but its total due is lower than the Southwest, Northwest and Canada.</li><li>In Canada, Cargo Transport 5 accounts for 16.21M of the 18.40M total due (about 88%).</li></ul><figure><img src="img/aw-overview.jpg" width="1334" height="749" alt="Power BI overview page with year slicers, key figures, orders and total due by territory, order trends, a year by territory sales matrix and total due by country"><figcaption>Overview page</figcaption></figure><figure><img src="img/aw-territory-details.jpg" width="1328" height="749" alt="Power BI drill-through page for Canada with key figures, monthly total due, ship method charts and an order table"><figcaption>Drill-through page: territory details for Canada</figcaption></figure>
+<ul class="chips" style="padding:0"><li>Power BI</li><li>Data modeling</li><li>Star schema</li><li>Measures</li><li>Drill-through</li></ul></div></div></section>
+<section id="research"><h2>Research</h2><div class="card"><h3>Proposed Measure of Skewness Based on Midrange</h3><p class="muted">Undergraduate graduation research project, 2025 to 2026</p>
+<ul><li>Proposed and evaluated a new class of skewness measures that use the midrange as the central reference point.</li><li>Ran Monte Carlo simulations in R with 10,000 replications to obtain critical values for different sample sizes under normality.</li><li>Compared the proposed measures with conventional skewness coefficients through power analysis across different levels of skewness.</li><li>Applied the measures to real-world datasets to assess their interpretability and consistency.</li></ul>
+<ul class="chips" style="padding:0"><li>R</li><li>Monte Carlo simulation</li><li>Power analysis</li><li>Critical value analysis</li></ul></div></section>
+<section id="education"><h2>Education</h2><div><h3>B.Sc. in Statistics, 2022 to 2026</h3><p>Faculty of Politics and Economics, Beni Suef University</p><p class="muted">Cumulative GPA 3.6/4.0 (Excellent). Ranked 2nd in the Statistics Department.</p></div></section>
+<section id="experience"><h2>Experience</h2><ol class="time"><li><span class="when">In progress</span><div><h3>Digital Egypt Youth (DEY), NTI</h3><p>Data Analysis: Skills for the Freelance Professional. Beni Suef. Technical track (SQL, Power BI, Python, Excel, R) and freelancing track completed. Coaching and freelance gigs in progress.</p></div></li><li><span class="when">Aug 2026</span><div><h3>Information and Decision Support Center (IDSC), Egyptian Cabinet</h3><p>Training at the Public Opinion Polls and Research Department. Cairo.</p></div></li><li><span class="when">May 2026</span><div><h3>CARE International</h3><p>Women, Peace and Security &amp; Youth Program. Alexandria.</p></div></li><li><span class="when">Jul 2025</span><div><h3>AI Road Map, Creativa Hub</h3><p>Beni Suef.</p></div></li><li><span class="when">Jul 2024</span><div><h3>Microsoft ICDL</h3><p>Beni Suef.</p></div></li></ol></section>
+<section id="contact" class="contact"><div><h2>Let&rsquo;s work together</h2><p>Have data that needs cleaning, analysis or a clear dashboard? Get in touch and I will reply as soon as I can.</p><div class="cbtns"><a class="btn main" href="mailto:yassmenaldmrdash@gmail.com">yassmenaldmrdash@gmail.com</a><a class="btn" href="tel:+201211498067">+20 121 149 8067</a><a class="btn" href="https://www.linkedin.com/in/yasmine-ahmed-27627a364">LinkedIn</a></div><p class="loc">Beni Suef, Egypt. Arabic (native), English (intermediate, B1 to B2).</p></div></section>
+</main><footer>Yasmine Ahmed Mohammed</footer></div></body></html>
